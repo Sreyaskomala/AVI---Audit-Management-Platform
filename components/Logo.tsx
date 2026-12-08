@@ -1,18 +1,34 @@
 import React from 'react';
 
 export const Logo: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg viewBox="0 0 215 60" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
     {/* Stylized Aviation Wing Icon */}
-    <path d="M15 45 C 15 45, 35 10, 75 10 L 90 10 L 55 45 Z" fill="#2563eb" />
-    <path d="M30 45 C 30 45, 45 25, 70 25 L 80 25 L 60 45 Z" fill="#60a5fa" />
-    <circle cx="85" cy="15" r="2" fill="#ef4444" opacity="0.8" />
-    
+    <path d="M12 45 C 12 45, 32 10, 72 10 L 88 10 L 52 45 Z" fill="#0284c7" />
+    <path d="M28 45 C 28 45, 43 24, 68 24 L 78 24 L 58 45 Z" fill="#38bdf8" />
+    <circle cx="83" cy="14.5" r="2.8" fill="#f59e0b" />
+
     {/* Brand Text */}
-    <text x="90" y="40" fontFamily="sans-serif" fontWeight="800" fontSize="36" fill="currentColor" letterSpacing="-1">
+    <text
+      x="92"
+      y="39"
+      fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      fontWeight="800"
+      fontSize="33"
+      fill="currentColor"
+      letterSpacing="-1"
+    >
       AVI
     </text>
-    <text x="92" y="52" fontFamily="sans-serif" fontWeight="500" fontSize="10" fill="currentColor" letterSpacing="1.5" opacity="0.7">
-      PLATFORM
+    <text
+      x="93"
+      y="52"
+      fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      fontWeight="700"
+      fontSize="9.5"
+      fill="#0284c7"
+      letterSpacing="1.6"
+    >
+      AMS.AVIINDIA.IN
     </text>
   </svg>
 );

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -16,12 +15,12 @@ import HelpPage from './components/HelpPage';
 import TermsPage from './components/TermsPage';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage';
 import { Logo } from './components/Logo';
+import { SkyBackdrop } from './components/SkyBackdrop';
 
 const App: React.FC = () => {
   const { currentUser, currentPage, setCurrentPage } = useAppContext();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Define public pages that don't require login
   const publicPages = ['help', 'terms', 'privacy'];
 
   const renderPage = () => {
@@ -51,46 +50,59 @@ const App: React.FC = () => {
     }
   };
 
-  // 1. Handle Public View (Not Logged In, accessing Help/Terms/Privacy)
+  // 1. Public View (Help/Terms/Privacy before login)
   if (!currentUser && publicPages.includes(currentPage)) {
-      return (
-          <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
-             <header className="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-30">
-                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                     <div className="flex items-center cursor-pointer" onClick={() => setCurrentPage('login')}>
-                         <Logo className="h-8 w-auto text-gray-800 dark:text-white" />
-                     </div>
-                     <button 
-                        onClick={() => setCurrentPage('login')}
-                        className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors flex items-center gap-1"
-                     >
-                         <span>←</span> Back to Login
-                     </button>
-                 </div>
-             </header>
-             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                 {renderPage()}
-             </main>
-          </div>
-      );
-  }
-
-  // 2. Handle Login View
-  if (!currentUser) {
-    return <LoginPage />;
-  }
-
-  // 3. Handle Authenticated App View
-  return (
-    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
-      <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header setSidebarOpen={setSidebarOpen} />
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-6">
-          {renderPage()}
-        </main>
+    return (
+      <div className="relative min-h-screen bg-transparent bg-sky-grid transition-colors duration-300">
+        <SkyBackdrop />
+        <div className="relative z-10 min-h-screen flex flex-col">
+          <header className="bg-white/85 dark:bg-[#061329]/85 backdrop-blur-md border-b border-sky-100 dark:border-sky-400/20 shadow-xs sticky top-0 z-30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+              <div className="flex items-center cursor-pointer" onClick={() => setCurrentPage('login')}>
+                <Logo className="h-9 w-auto text-slate-900 dark:text-white" />
+              </div>
+              <button
+                onClick={() => setCurrentPage('login')}
+                className="text-sm font-semibold text-sky-700 dark:text-sky-300 hover:text-sky-800 dark:hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>←</span> Back to Login
+              </button>
+            </div>
+          </header>
+          <main className="avi-content-scope max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+            {renderPage()}
+          </main>
+        </div>
       </div>
-      <NotificationDrawer />
+    );
+  }
+
+  // 2. Login View
+  if (!currentUser) {
+    return (
+      <div className="relative min-h-screen bg-transparent bg-sky-grid">
+        <SkyBackdrop />
+        <div className="relative z-10">
+          <LoginPage />
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Authenticated App View
+  return (
+    <div className="relative flex h-screen bg-transparent bg-sky-grid overflow-hidden">
+      <SkyBackdrop />
+      <div className="relative z-10 flex h-screen w-full overflow-hidden">
+        <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <Header setSidebarOpen={setSidebarOpen} />
+          <main className="avi-content-scope flex-1 overflow-x-hidden overflow-y-auto bg-transparent p-4 sm:p-6">
+            {renderPage()}
+          </main>
+        </div>
+        <NotificationDrawer />
+      </div>
     </div>
   );
 };

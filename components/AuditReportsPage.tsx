@@ -111,9 +111,12 @@ const AuditReportsPage: React.FC = () => {
     };
 
     return (
-        <div className="container mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-                <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Audit Reports</h1>
+        <div className="container mx-auto space-y-6">
+            <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Audit Reports</h1>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Filter, export, and inspect completed or in-progress audits</p>
+                </div>
                 <div className="flex flex-wrap gap-3 print:hidden items-center">
                     {/* Filters */}
                     <div className="flex gap-2">
@@ -135,7 +138,7 @@ const AuditReportsPage: React.FC = () => {
                     <div className="relative" ref={exportMenuRef}>
                          <button 
                             onClick={() => setIsExportMenuOpen(!isExportMenuOpen)}
-                            className="bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold py-2 px-4 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm flex items-center gap-2"
+                            className="bg-white/90 dark:bg-[#0B1E3D]/90 hover:bg-sky-50 dark:hover:bg-sky-500/15 text-slate-700 dark:text-slate-200 font-bold py-2 px-4 rounded-xl border border-sky-200 dark:border-sky-400/25 shadow-xs flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
                          >
                             <DownloadIcon className="h-5 w-5" />
                             Export
@@ -157,18 +160,18 @@ const AuditReportsPage: React.FC = () => {
                     {canCreateAudit && (
                         <button 
                             onClick={() => { setEditingAuditId(null); setCreateModalOpen(true); }}
-                            className="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded-lg shadow-md transition-transform transform hover:scale-105"
+                            className="bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-4 rounded-xl text-xs sm:text-sm shadow-md shadow-sky-600/20 transition-all cursor-pointer"
                         >
-                            Create New Audit
+                            + Create New Audit
                         </button>
                     )}
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg print:shadow-none print:border print:border-gray-300">
+            <div className="bg-white/90 dark:bg-[#0B1E3D]/75 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-sky-100 dark:border-sky-400/20 print:shadow-none print:border print:border-gray-300">
                 <div className="overflow-x-auto print:overflow-visible">
                     <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-                        <thead className="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-200">
+                        <thead className="text-[11px] text-slate-500 dark:text-slate-300 uppercase bg-sky-50/90 dark:bg-sky-500/10 font-bold tracking-wider">
                             <tr>
                                 <th className="px-4 py-3 w-10"></th>
                                 <th className="px-6 py-3">Ref No.</th>

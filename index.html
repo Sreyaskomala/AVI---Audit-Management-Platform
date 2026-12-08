@@ -1,40 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AVI - Audit Management Platform</title>
+    <title>AVI India AMS – Civil Aviation Audit Management Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
             colors: {
               primary: {
-                'DEFAULT': '#2563eb',
-                'dark': '#1e40af',
+                DEFAULT: '#0284c7',
+                dark: '#0369a1',
               },
               danger: {
-                'DEFAULT': '#ef4444',
+                DEFAULT: '#ef4444',
               },
               warning: {
-                'DEFAULT': '#f59e0b',
+                DEFAULT: '#f59e0b',
               },
               success: {
-                'DEFAULT': '#10b981',
+                DEFAULT: '#10b981',
               },
               info: {
-                'DEFAULT': '#3b82f6', // blue-500
-              }
+                DEFAULT: '#0ea5e9',
+              },
             },
           },
         },
-      }
+      };
     </script>
     <style>
+      body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: transparent;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      .bg-sky-grid {
+        background-image:
+          linear-gradient(to right, rgba(14, 165, 233, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(14, 165, 233, 0.055) 1px, transparent 1px);
+        background-size: 52px 52px;
+      }
+
+      html.dark .bg-sky-grid {
+        background-image:
+          linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      }
+
+      /* AVI Night Sky global surface harmony for legacy panels */
+      html.dark .avi-content-scope .bg-white:not(.print-surface-light) {
+        background-color: rgba(11, 30, 61, 0.78) !important;
+        backdrop-filter: blur(12px);
+      }
+      html.dark .avi-content-scope .bg-gray-50:not(.print-surface-light),
+      html.dark .avi-content-scope .bg-gray-100:not(.print-surface-light) {
+        background-color: rgba(6, 19, 41, 0.72) !important;
+      }
+      html.dark .avi-content-scope .border-gray-100,
+      html.dark .avi-content-scope .border-gray-200,
+      html.dark .avi-content-scope .border-gray-300 {
+        border-color: rgba(56, 189, 248, 0.18) !important;
+      }
+      html.dark .avi-content-scope .text-gray-900,
+      html.dark .avi-content-scope .text-gray-800 {
+        color: #f8fafc !important;
+      }
+      html.dark .avi-content-scope .text-gray-700,
+      html.dark .avi-content-scope .text-gray-600 {
+        color: #cbd5e1 !important;
+      }
+      html.dark .avi-content-scope .text-gray-500,
+      html.dark .avi-content-scope .text-gray-400 {
+        color: #94a3b8 !important;
+      }
+      html.dark .avi-content-scope input:not([type="checkbox"]):not([type="radio"]),
+      html.dark .avi-content-scope select,
+      html.dark .avi-content-scope textarea {
+        background-color: rgba(6, 19, 41, 0.85) !important;
+        border-color: rgba(56, 189, 248, 0.25) !important;
+        color: #f8fafc !important;
+      }
+
+      /* Night Sky Starfield & Shooting Stars */
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.28;
+          transform: scale(0.85);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.25);
+        }
+      }
+
+      @keyframes shoot {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(-25deg);
+          opacity: 0;
+        }
+        8% {
+          opacity: 0.9;
+        }
+        25% {
+          transform: translate3d(-260px, 120px, 0) rotate(-25deg);
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(-260px, 120px, 0) rotate(-25deg);
+          opacity: 0;
+        }
+      }
+
+      .night-star {
+        animation-name: twinkle;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+      }
+
+      .shooting-star {
+        position: absolute;
+        width: 90px;
+        height: 1.5px;
+        background: linear-gradient(90deg, rgba(224, 242, 254, 0.95), rgba(251, 191, 36, 0.5), transparent);
+        border-radius: 9999px;
+        opacity: 0;
+        animation: shoot 11s ease-in-out infinite;
+      }
+
+      .shooting-star-1 {
+        top: 14%;
+        left: 62%;
+        animation-delay: 2s;
+      }
+
+      .shooting-star-2 {
+        top: 28%;
+        left: 34%;
+        animation-delay: 7.5s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .night-star,
+        .shooting-star {
+          animation: none;
+        }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(224, 242, 254, 0.45);
+      }
+      html.dark ::-webkit-scrollbar-track {
+        background: rgba(6, 19, 41, 0.55);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(2, 132, 199, 0.28);
+        border-radius: 3px;
+      }
+      html.dark ::-webkit-scrollbar-thumb {
+        background: rgba(56, 189, 248, 0.28);
+      }
+
       @media print {
         /* Reset page margins and size */
         @page {
@@ -53,8 +202,8 @@
         }
 
         /* Explicitly make the report and its necessary parents visible */
-        #root, 
-        .modal-wrapper, 
+        #root,
+        .modal-wrapper,
         .modal-wrapper > div,
         .modal-content-area,
         #audit-report-content,
@@ -77,11 +226,11 @@
         }
 
         /* Remove all fixed dimensions, shadows, and borders from the modal containers */
-        #root, 
-        .h-screen, 
-        .flex, 
-        main, 
-        .modal-content-area, 
+        #root,
+        .h-screen,
+        .flex,
+        main,
+        .modal-content-area,
         .modal-wrapper > div {
           height: auto !important;
           max-height: none !important;
@@ -97,8 +246,8 @@
         }
 
         /* Hide elements that definitely shouldn't be printed */
-        .no-print, 
-        .no-print *, 
+        .no-print,
+        .no-print *,
         button,
         nav,
         aside,
@@ -120,7 +269,7 @@
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
         }
-        
+
         /* Prevent content from being cut in half mid-page */
         .break-inside-avoid {
           break-inside: avoid !important;
@@ -128,18 +277,18 @@
         }
       }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
-  }
-}
-</script>
-</head>
-  <body class="bg-gray-50 dark:bg-gray-900 antialiased transition-colors duration-200">
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-transparent text-slate-900 dark:text-slate-100 antialiased transition-colors duration-500">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

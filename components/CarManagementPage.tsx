@@ -173,11 +173,11 @@ const CarManagementPage: React.FC = () => {
         return (
             <div className="container mx-auto">
                 <div className="flex justify-between items-center mb-6">
-                    <h1 className="text-3xl font-bold text-gray-800 dark:text-white">CAR Management</h1>
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">CAR Management</h1>
                 </div>
 
                 {/* Tabs */}
-                <div className="flex border-b border-gray-200 dark:border-gray-700 mb-6">
+                <div className="flex border-b border-sky-100 dark:border-sky-400/20 mb-6">
                     <button 
                         onClick={() => setActiveTab('pending')}
                         className={`py-2 px-4 font-medium text-sm focus:outline-none border-b-2 transition-colors ${activeTab === 'pending' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
@@ -206,7 +206,7 @@ const CarManagementPage: React.FC = () => {
                             const nextCarNumber = findingCars.length + 1;
                             
                             return (
-                                <div key={finding.id} className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col md:flex-row gap-6">
+                                <div key={finding.id} className="bg-white/90 dark:bg-[#0B1E3D]/75 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-sky-100 dark:border-sky-400/20 flex flex-col md:flex-row gap-6">
                                     <div className="flex-1">
                                         <div className="flex items-center justify-between mb-2">
                                             <div className="flex items-center gap-2">
@@ -455,10 +455,10 @@ const CarManagementPage: React.FC = () => {
     // --- Auditor View ---
     return (
          <div className="container mx-auto">
-            <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-6">CAR Reviews</h1>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6">CAR Reviews</h1>
 
              {/* Tabs */}
-             <div className="flex border-b border-gray-200 dark:border-gray-700 mb-6">
+             <div className="flex border-b border-sky-100 dark:border-sky-400/20 mb-6">
                  <button 
                      onClick={() => setActiveTab('pending')}
                      className={`py-2 px-4 font-medium text-sm focus:outline-none border-b-2 transition-colors ${activeTab === 'pending' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700'}`}
@@ -482,7 +482,7 @@ const CarManagementPage: React.FC = () => {
                         const isCar2Plus = car.carNumber > 1;
 
                         return (
-                        <div key={car.id} className="bg-white p-6 rounded-lg shadow-md border border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 transition-transform hover:shadow-lg">
+                        <div key={car.id} className="bg-white/90 dark:bg-[#0B1E3D]/75 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-sky-100 dark:border-sky-400/20 flex flex-col md:flex-row justify-between items-center gap-4 transition-all hover:shadow-md">
                             <div className="flex-1">
                                 <div className="flex items-center gap-2 mb-2">
                                     <span className={`text-xs font-bold px-3 py-1 rounded text-white ${isCar2Plus ? 'bg-orange-500' : 'bg-blue-600'}`}>
